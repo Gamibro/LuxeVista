@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/white"
+    tools:context=".Activities.EditProfileActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/appBarLayout"
+        android:layout_width="0dp"
+        android:layout_height="?attr/actionBarSize"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginTop="20dp">
+
+        <ImageButton
+            android:id="@+id/buttonBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Back"
+            android:padding="16dp"
+            android:src="@drawable/baseline_arrow_back_ios_24"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/text_primary_placeholder" />
+
+        <TextView
+            android:id="@+id/textViewTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="Edit profile"
+            android:textColor="@color/text_primary_placeholder"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/buttonBack"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/profilePicContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/appBarLayout">
+
+        <de.hdodenhof.circleimageview.CircleImageView
+            android:id="@+id/imageViewProfilePic"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:src="@drawable/profile"
+            app:civ_border_color="#FFFFFF"
+            app:civ_border_width="2dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/imageViewEditPicIcon"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_circle_primary"
+            android:contentDescription="Edit Profile Picture"
+            android:padding="8dp"
+            android:src="@drawable/baseline_camera"
+            app:layout_constraintCircle="@id/imageViewProfilePic"
+            app:layout_constraintCircleAngle="135"
+            app:layout_constraintCircleRadius="60dp"
+            app:tint="@android:color/white"
+            tools:layout_editor_absoluteX="80dp"
+            tools:layout_editor_absoluteY="80dp" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    <LinearLayout
+        android:id="@+id/inputFieldsContainer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="32dp"
+        android:layout_marginEnd="24dp"
+        android:orientation="vertical"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/profilePicContainer">
+
+        <TextView
+            style="@style/InputLabel"
+            android:text="Full Name" />
+
+        <LinearLayout
+            style="@style/SignUpInputRow"
+            android:layout_marginTop="4dp">
+
+            <ImageView
+                style="@style/SignUpInputIcon"
+                android:src="@drawable/baseline_person_24" />
+
+            <EditText
+                android:id="@+id/editTextFullName"
+                style="@style/SignUpEditText"
+                android:inputType="textPersonName"
+                 />
+        </LinearLayout>
+
+        <View style="@style/SignUpDivider" />
+
+        <TextView
+            style="@style/InputLabel"
+            android:text="Email" />
+
+        <LinearLayout
+            style="@style/SignUpInputRow"
+            android:layout_marginTop="4dp">
+
+            <ImageView
+                style="@style/SignUpInputIcon"
+                android:src="@drawable/baseline_email" />
+
+            <EditText
+                android:id="@+id/editTextEmail"
+                style="@style/SignUpEditText"
+                android:inputType="textEmailAddress"
+                />
+        </LinearLayout>
+
+        <View style="@style/SignUpDivider" />
+
+        <TextView
+            style="@style/InputLabel"
+            android:text="Mobile number" />
+
+        <LinearLayout
+            style="@style/SignUpInputRow"
+            android:layout_marginTop="4dp">
+
+            <ImageView
+                style="@style/SignUpInputIcon"
+                android:src="@drawable/baseline_phone" />
+
+            <EditText
+                android:id="@+id/editTextMobileNumber"
+                style="@style/SignUpEditText"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:inputType="phone"
+                />
+        </LinearLayout>
+
+        <View style="@style/SignUpDivider" />
+
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:visibility="gone"
+        android:layout_marginTop="10dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/inputFieldsContainer"/>
+
+    <Button
+        android:id="@+id/buttonUpdate"
+        style="@style/Widget.MaterialComponents.Button"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="32dp"
+        android:background="@drawable/button_background"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp"
+        android:layout_marginTop="50dp"
+        android:text="Update"
+        android:textColor="@android:color/white"
+        android:textSize="18sp"
+        app:backgroundTint="@null"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/inputFieldsContainer"/>
+
+    <TextView
+        android:id="@+id/delete_account"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:gravity="center"
+        android:layout_marginBottom="32dp"
+        android:text="DELETE ACCOUNT"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="@color/red"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp"/>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

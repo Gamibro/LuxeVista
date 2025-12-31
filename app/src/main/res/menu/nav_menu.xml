@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:showIn = "navigation_view">
+
+    <group
+        android:checkableBehavior="single">
+
+        <item
+            android:id="@+id/nav_home"
+            android:icon="@drawable/baseline_home_24"
+            android:title="Home"/>
+
+        <item
+            android:id="@+id/nav_rooms"
+            android:icon="@drawable/baseline_bed_24"
+            android:title="Rooms"/>
+
+        <item
+            android:id="@+id/nav_resort_info"
+            android:icon="@drawable/baseline_info_24"
+            android:title="Resort Info"/>
+
+        <item
+            android:id="@+id/nav_offers"
+            android:icon="@drawable/baseline_percent_24"
+            android:title="Offers"/>
+        <item
+            android:id="@+id/nav_gallery"
+            android:icon="@drawable/baseline_image_24"
+            android:title="Gallery"/>
+        <item
+            android:id="@+id/nav_location"
+            android:icon="@drawable/baseline_location_on_24"
+            android:title="Location"/>
+        <item
+            android:id="@+id/nav_events"
+            android:icon="@drawable/baseline_date_range_24"
+            android:title="Events"/>
+    </group>
+</menu>

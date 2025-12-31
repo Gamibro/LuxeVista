@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/white"
+    tools:context=".Activities.BookingConfirmationActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/headerLayout"
+        android:layout_width="0dp"
+        android:layout_height="220dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageView
+            android:id="@+id/booking_room_image"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/suites"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:contentDescription="Hotel Image" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@drawable/gradient_bg"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageButton
+            android:id="@+id/backButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:padding="16dp"
+            android:src="@drawable/baseline_arrow_back_ios_24"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@android:color/white"
+            android:contentDescription="Back" />
+
+        <ImageButton
+            android:id="@+id/shareButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:padding="16dp"
+            android:src="@drawable/baseline_share"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@android:color/white"
+            android:contentDescription="Share" />
+
+        <TextView
+            android:id="@+id/hotelNameTextView"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="8dp"
+            android:text="Heden Golf"
+            android:textColor="@android:color/white"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toTopOf="@+id/ratingLikesLayout"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <LinearLayout
+            android:id="@+id/ratingLikesLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginStart="16dp"
+            android:layout_marginBottom="16dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:id="@+id/starIcon"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:src="@drawable/baseline_star_24"
+                    android:layout_marginEnd="4dp" />
+
+                <TextView
+                    android:id="@+id/ratingTextView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="3.9"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/likesTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="85/100 people liked this"
+                android:textColor="@color/white"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <ScrollView
+        android:id="@+id/scrollContent"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintTop_toBottomOf="@+id/headerLayout"
+        app:layout_constraintBottom_toTopOf="@+id/confirmButton"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="24dp"
+            android:paddingBottom="16dp">
+
+            <TextView
+                style="@style/SummarySectionTitle"
+                android:text="ROOM INFO" />
+
+            <RelativeLayout style="@style/SummaryInfoRow">
+
+                <TextView
+                    style="@style/SummaryInfoLabel"
+                    android:text="No. of rooms" />
+
+                <TextView
+                    style="@style/SummaryInfoValue"
+                    android:id="@+id/value_num_rooms"
+                    tools:text="1" />
+            </RelativeLayout>
+
+            <RelativeLayout style="@style/SummaryInfoRow">
+
+                <TextView
+                    style="@style/SummaryInfoLabel"
+                    android:text="Room type" />
+
+                <TextView
+                    style="@style/SummaryInfoValue"
+                    android:id="@+id/value_room_type"
+                    tools:text="Air conditioned" />
+            </RelativeLayout>
+            <RelativeLayout style="@style/SummaryInfoRow">
+
+                <TextView
+                    style="@style/SummaryInfoLabel"
+                    android:text="No. of nights" />
+
+                <TextView
+                    style="@style/SummaryInfoValue"
+                    android:id="@+id/value_no_of_nights"
+                    tools:text="3" />
+            </RelativeLayout>
+
+            <RelativeLayout style="@style/SummaryInfoRow">
+
+                <TextView
+                    style="@style/SummaryInfoLabel"
+                    android:text="Room" />
+
+                <TextView
+                    style="@style/SummaryInfoValue"
+                    android:id="@+id/value_room_cost"
+                    tools:text="3 Nights ($127 x 3 = $381)" />
+            </RelativeLayout>
+
+            <View style="@style/SummaryDivider" />
+
+            <RelativeLayout style="@style/SummaryInfoRow">
+
+                <TextView
+                    style="@style/SummaryInfoLabel.Total"
+                    android:text="Total" />
+
+                <TextView
+                    style="@style/SummaryInfoValue.Total"
+                    android:id="@+id/value_total"
+                    tools:text="$406" />
+            </RelativeLayout>
+
+            <TextView
+                style="@style/SummarySectionTitle"
+                android:layout_marginTop="24dp"
+                android:text="GUEST INFO" />
+
+            <RelativeLayout style="@style/SummaryInfoRow">
+
+                <TextView
+                    style="@style/SummaryInfoLabel"
+                    android:text="Name" />
+
+                <TextView
+                    style="@style/SummaryInfoValue"
+                    android:id="@+id/value_guest_name"
+                    tools:text="John smith" />
+            </RelativeLayout>
+
+            <RelativeLayout style="@style/SummaryInfoRow">
+
+                <TextView
+                    style="@style/SummaryInfoLabel"
+                    android:text="Email" />
+
+                <TextView
+                    style="@style/SummaryInfoValue"
+                    android:id="@+id/value_guest_email"
+                    tools:text="johnsmith@gmail.com" />
+            </RelativeLayout>
+
+            <RelativeLayout style="@style/SummaryInfoRow">
+
+                <TextView
+                    style="@style/SummaryInfoLabel"
+                    android:text="Mobile number" />
+
+                <TextView
+                    style="@style/SummaryInfoValue"
+                    android:id="@+id/value_guest_mobile"
+                    tools:text="+225 698698966" />
+            </RelativeLayout>
+
+            <TextView
+                style="@style/SummarySectionTitle"
+                android:layout_marginTop="24dp"
+                android:text="PROMO CODE" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="If you have promo code please enter it below"
+                android:textColor="@color/text_secondary_placeholder"
+                android:textSize="14sp"
+                android:layout_marginTop="4dp" />
+
+            <EditText
+                android:id="@+id/editTextPromoCode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="ENTER PROMO CODE"
+                android:inputType="textCapCharacters"
+                android:textColorHint="@color/text_secondary_placeholder"
+                android:textColor="@color/text_primary_placeholder"
+                android:textSize="16sp"
+                android:backgroundTint="@color/divider_color"
+                android:layout_marginTop="8dp"
+                android:paddingBottom="12dp" />
+        </LinearLayout>
+    </ScrollView>
+
+    <Button
+        android:id="@+id/confirmButton"
+        style="@style/Widget.MaterialComponents.Button"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="25dp"
+        android:background="@drawable/button_background"
+        android:text="Confirm Booking"
+        android:textColor="@android:color/white"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp"
+        app:backgroundTint="@null"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

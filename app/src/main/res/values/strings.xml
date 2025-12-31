@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">LuxeVistaResort</string>
+    <string name="open_nav">Open Navigation Drawer</string>
+    <string name="close_nav">Close Navigation Drawer</string>
+
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <string-array name="service_types">
+        <item>Spa</item>
+        <item>Fine Dining</item>
+        <item>Cabana</item>
+        <item>Beach Tour</item>
+    </string-array>
+
+    <string-array name="time_slots">
+        <item>10:00 AM</item>
+        <item>12:00 PM</item>
+        <item>02:00 PM</item>
+        <item>04:00 PM</item>
+        <item>06:00 PM</item>
+    </string-array>
+
+</resources>
